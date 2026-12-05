@@ -18,8 +18,8 @@ service-layer checks before persistence.
 yarn add @umpire/core @umpire/write @umpire/drizzle drizzle-orm
 ```
 
-`drizzle-orm` is a peer dependency. Supported range: `>=0.45.0 <2` — the current
-stable 0.45.x line and Drizzle 1.0 (RC or stable).
+`drizzle-orm` is a peer dependency. Supported range: `>=0.45.0 <2 || >=1.0.0-rc.1 <2` — the current
+stable 0.45.x line, Drizzle 1.0 RCs, and stable 1.x.
 
 The ESLint plugin ships an opt-in [`no-write-owned-fields`](/extensions/eslint-plugin/#no-write-owned-fields) rule that catches database-owned fields leaking into write candidates at lint time — catching these before they reach `checkDrizzleCreate` or `checkDrizzlePatch` at runtime.
 
