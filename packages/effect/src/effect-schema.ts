@@ -110,7 +110,8 @@ function formatV4Issue(
   }
 
   if (issue._tag === 'Pointer' || issue._tag === 'Encoding') {
-    const pointerPath = issue._tag === 'Pointer' && Array.isArray(issue.path) ? issue.path : []
+    const pointerPath =
+      issue._tag === 'Pointer' && Array.isArray(issue.path) ? issue.path : []
     return formatV4Issue(issue.issue, [...path, ...pointerPath])
   }
 
