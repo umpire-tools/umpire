@@ -68,7 +68,7 @@ import type {
 
 ### `fromDrizzleTable(table, options?)`
 
-Reads Drizzle column metadata via `getColumns()` and returns `{ fields, rules }`. Primary keys and generated columns are excluded by default. Requiredness comes from `notNull` unless the column has a Drizzle default, runtime default, or update function. Static primitive defaults are copied to the Umpire field definition; SQL and runtime defaults are treated as storage-layer behavior and are not copied.
+Reads Drizzle column metadata via `getTableColumns()` and returns `{ fields, rules }`. Primary keys and generated columns are excluded by default. Requiredness comes from `notNull` unless the column has a Drizzle default, runtime default, or update function. Static primitive defaults are copied to the Umpire field definition; SQL and runtime defaults are treated as storage-layer behavior and are not copied.
 
 ```ts
 const { fields, rules } = fromDrizzleTable(users, {

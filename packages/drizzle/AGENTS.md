@@ -6,7 +6,7 @@
 - Stateless helpers `checkDrizzleCreate()` / `checkDrizzlePatch()` and `checkDrizzleModelCreate()` / `checkDrizzleModelPatch()` are available for callers who already hold an Umpire instance.
 - Validation composition uses `WriteValidationAdapter` from `@umpire/write` (structural protocol satisfied by `@umpire/zod` and `@umpire/effect` adapters) to validate candidate values during write checks. Generic validation result composition (`composeWriteResult`, `runWriteValidationAdapter`) lives in `@umpire/write`; Drizzle owns column/write-payload shaping, not generic composition.
 - This adapter hydrates availability metadata, shapes Drizzle write payloads, and composes sheet validation. It does not execute database writes, own transactions, authorization, async uniqueness checks, or database constraint guarantees.
-- Prefer Drizzle's public `getColumns()` API for table inspection. Do not reach into table symbols directly.
+- Prefer Drizzle's public `getTableColumns()` API for table inspection. Do not reach into table symbols directly.
 
 ## `required` vs `enabled` from Drizzle Columns
 

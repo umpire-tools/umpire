@@ -63,7 +63,7 @@ if (!result.ok) {
 
 ## `fromDrizzleTable(table, options?)`
 
-The adapter uses Drizzle's public `getColumns()` helper. It does not need a
+The adapter uses Drizzle's public `getTableColumns()` helper. It does not need a
 database connection and does not inspect migrations.
 
 ```ts
