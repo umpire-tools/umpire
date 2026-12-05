@@ -1,5 +1,5 @@
-import { Effect, Result, Schema } from 'effect'
-import type { SchemaAST, SchemaIssue } from 'effect'
+import { Effect, Result, Schema, SchemaIssue } from 'effect'
+import type { SchemaAST } from 'effect'
 import type { FieldPathSegment } from '@umpire/write'
 
 export type EffectParseOptions = SchemaAST.ParseOptions
@@ -69,7 +69,13 @@ function normalizeDecodeResult<A>(source: unknown): EffectDecodeResult<A> {
   }
 
   if (Result.isFailure(result)) {
-    return { _tag: 'Left', error: result.failure }
+    const failure = result.failure as Record<string, unknown>
+    // Mirror decodeEffectSchema: store the raw issue tree, not the SchemaError wrapper.
+    const error =
+      isRecord(failure) && failure._tag === 'SchemaError' && 'issue' in failure
+        ? failure.issue
+        : failure
+    return { _tag: 'Left', error }
   }
 
   throw new Error(
@@ -103,8 +109,9 @@ function formatV4Issue(
     return [result]
   }
 
-  if (issue._tag === 'Pointer') {
-    const pointerPath = Array.isArray(issue.path) ? issue.path : []
+  if (issue._tag === 'Pointer' || issue._tag === 'Encoding') {
+    const pointerPath =
+      issue._tag === 'Pointer' && Array.isArray(issue.path) ? issue.path : []
     return formatV4Issue(issue.issue, [...path, ...pointerPath])
   }
 
@@ -112,16 +119,52 @@ function formatV4Issue(
     return issue.issues.flatMap((child) => formatV4Issue(child, path))
   }
 
+  if (
+    issue._tag === 'AnyOf' &&
+    Array.isArray(issue.issues) &&
+    issue.issues.length > 0
+  ) {
+    // Union mismatches carry one sub-tree per member; an empty issues array
+    // renders as a summary via the leaf branch instead.
+    return issue.issues.flatMap((child) => formatV4Issue(child, path))
+  }
+
   if (issue._tag === 'Filter' && 'issue' in issue) {
+    return formatV4Issue(issue.issue, path)
+  }
+
+  if (issue._tag === 'SchemaError' && 'issue' in issue) {
     return formatV4Issue(issue.issue, path)
   }
 
   const result: NormalizedEffectError = {
     field: String(path[0] ?? ''),
-    message: stripPathSuffix(String(issue)),
+    message: stripPathSuffix(leafMessage(issue)),
   }
   if (path.length > 1) result.path = toFieldPath(path)
   return [result]
+}
+
+let leafFormatter: ((issue: SchemaIssue.Issue) => string) | undefined
+
+function leafMessage(issue: unknown): string {
+  if (isRecord(issue)) {
+    if (typeof issue.message === 'string') return issue.message
+    // Real issue nodes carry no message in any supported Effect version;
+    // the default formatter renders them from the AST.
+    try {
+      if (leafFormatter === undefined) {
+        leafFormatter = SchemaIssue.makeFormatterDefault()
+      }
+      const formatted = leafFormatter(issue as unknown as SchemaIssue.Issue)
+      if (typeof formatted === 'string' && formatted.length > 0) {
+        return formatted
+      }
+    } catch {
+      // Fall through to String() below.
+    }
+  }
+  return String(issue)
 }
 
 function toFieldPath(path: ReadonlyArray<PropertyKey>): FieldPathSegment[] {

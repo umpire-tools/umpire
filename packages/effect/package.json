@@ -42,6 +42,6 @@
     "access": "public"
   },
   "devDependencies": {
-    "effect": "4.0.0-beta.59"
+    "effect": "4.2.0"
   }
 }
