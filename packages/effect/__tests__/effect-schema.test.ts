@@ -132,6 +132,19 @@ describe('formatEffectErrors', () => {
     ])
   })
 
+  test('flattens AnyOf union failures across members', () => {
+    const schema = Schema.Union([
+      Schema.Struct({ a: Schema.Number }),
+      Schema.Struct({ b: Schema.String }),
+    ])
+    const result = Schema.decodeUnknownResult(schema)({})
+    if (result._tag !== 'Failure') throw new Error('expected a failed decode')
+    expect(formatEffectErrors(result.failure.issue)).toEqual([
+      { field: 'a', message: 'Missing key' },
+      { field: 'b', message: 'Missing key' },
+    ])
+  })
+
   test('unwraps Filter issues to surface the inner message', () => {
     expect(
       formatEffectErrors({

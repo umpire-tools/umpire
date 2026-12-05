@@ -119,6 +119,16 @@ function formatV4Issue(
     return issue.issues.flatMap((child) => formatV4Issue(child, path))
   }
 
+  if (
+    issue._tag === 'AnyOf' &&
+    Array.isArray(issue.issues) &&
+    issue.issues.length > 0
+  ) {
+    // Union mismatches carry one sub-tree per member; an empty issues array
+    // renders as a summary via the leaf branch instead.
+    return issue.issues.flatMap((child) => formatV4Issue(child, path))
+  }
+
   if (issue._tag === 'Filter' && 'issue' in issue) {
     return formatV4Issue(issue.issue, path)
   }
