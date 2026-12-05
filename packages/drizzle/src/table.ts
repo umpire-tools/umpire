@@ -9,7 +9,7 @@ import {
   type FieldDef,
   type Rule,
 } from '@umpire/core'
-import { getColumns, type Column, type Table } from 'drizzle-orm'
+import { getTableColumns, type Column, type Table } from 'drizzle-orm'
 
 export type DrizzleIsEmptyStrategy =
   | 'array'
@@ -103,7 +103,7 @@ export type DrizzleColumnMeta = {
 }
 
 export function getTableColumnsMeta(table: Table): DrizzleColumnMeta[] {
-  const columns = getColumns(table) as Record<string, DrizzleColumn>
+  const columns = getTableColumns(table) as Record<string, DrizzleColumn>
   return Object.entries(columns).map(([propertyName, column]) => {
     const excluded = shouldExcludeColumn(column)
     const isStaticDefault =

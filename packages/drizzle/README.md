@@ -10,7 +10,7 @@ When your server-side state is modeled in Drizzle, `@umpire/drizzle` gives you t
 yarn add @umpire/core @umpire/write @umpire/drizzle drizzle-orm
 ```
 
-`drizzle-orm` is a peer dependency. This RC targets Drizzle `1.0.0-rc.1` and newer 1.x releases.
+`drizzle-orm` is a peer dependency. Supported range: `>=0.45.0 <2` — the current stable 0.45.x line and Drizzle 1.0 (RC or stable).
 
 ## Usage
 
