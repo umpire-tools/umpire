@@ -139,14 +139,16 @@ let leafFormatter: ((issue: SchemaIssue.Issue) => string) | undefined
 function leafMessage(issue: unknown): string {
   if (isRecord(issue)) {
     if (typeof issue.message === 'string') return issue.message
-    // Effect >= 4.0.0 stable leaves carry no message; render from the AST.
-    // Older betas expose messages directly, so the formatter is a fallback.
-    if (leafFormatter === undefined) {
-      leafFormatter = SchemaIssue.makeFormatterDefault()
-    }
+    // Real issue nodes carry no message in any supported Effect version;
+    // the default formatter renders them from the AST.
     try {
+      if (leafFormatter === undefined) {
+        leafFormatter = SchemaIssue.makeFormatterDefault()
+      }
       const formatted = leafFormatter(issue as unknown as SchemaIssue.Issue)
-      if (typeof formatted === 'string') return formatted
+      if (typeof formatted === 'string' && formatted.length > 0) {
+        return formatted
+      }
     } catch {
       // Fall through to String() below.
     }
