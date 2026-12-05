@@ -30,11 +30,11 @@
     "@umpire/write": "workspace:^"
   },
   "peerDependencies": {
-    "drizzle-orm": ">=1.0.0-rc.1 <2"
+    "drizzle-orm": ">=0.45.0 <2 || >=1.0.0-rc.1 <2"
   },
   "devDependencies": {
     "@umpire/testing": "workspace:^",
-    "drizzle-orm": "1.0.0-rc.1"
+    "drizzle-orm": "1.0.0-rc.6"
   },
   "repository": {
     "type": "git",

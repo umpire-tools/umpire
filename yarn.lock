@@ -1917,9 +1917,9 @@ __metadata:
     "@umpire/core": "workspace:^"
     "@umpire/testing": "workspace:^"
     "@umpire/write": "workspace:^"
-    drizzle-orm: "npm:1.0.0-rc.1"
+    drizzle-orm: "npm:1.0.0-rc.6"
   peerDependencies:
-    drizzle-orm: ">=1.0.0-rc.1 <2"
+    drizzle-orm: ">=0.45.0 <2 || >=1.0.0-rc.1 <2"
   languageName: unknown
   linkType: soft
 
@@ -1982,7 +1982,7 @@ __metadata:
     "@umpire/testing": "workspace:^"
     "@umpire/zod": "workspace:^"
     bun-types: "npm:^1.3.12"
-    drizzle-orm: "npm:1.0.0-rc.1"
+    drizzle-orm: "npm:1.0.0-rc.6"
     effect: "npm:4.2.0"
     react: "npm:^19.2.4"
     react-dom: "npm:^19.2.4"
@@ -2897,53 +2897,84 @@ __metadata:
   languageName: node
   linkType: hard
 
-"drizzle-orm@npm:1.0.0-rc.1":
-  version: 1.0.0-rc.1
-  resolution: "drizzle-orm@npm:1.0.0-rc.1"
+"drizzle-orm@npm:1.0.0-rc.6":
+  version: 1.0.0-rc.6
+  resolution: "drizzle-orm@npm:1.0.0-rc.6"
   peerDependencies:
     "@aws-sdk/client-rds-data": ">=3"
+    "@aws/aurora-dsql-node-postgres-connector": ">=0.1.9"
+    "@aws/aurora-dsql-postgresjs-connector": ">=0.3.0"
     "@cloudflare/workers-types": ">=4"
-    "@effect/sql-pg": ">=4.0.0-beta.58 || >=4.0.0"
+    "@effect/sql-d1": ">=4.0.0"
+    "@effect/sql-libsql": ">=4.0.0"
+    "@effect/sql-mysql2": ">=4.0.0"
+    "@effect/sql-pg": ">=4.0.0"
+    "@effect/sql-pglite": ">=4.0.0"
+    "@effect/sql-sqlite-bun": ">=4.0.0"
+    "@effect/sql-sqlite-do": ">=4.0.0"
+    "@effect/sql-sqlite-node": ">=4.0.0"
+    "@effect/sql-sqlite-wasm": ">=4.0.0"
     "@electric-sql/pglite": ">=0.2.0"
     "@libsql/client": ">=0.10.0"
     "@libsql/client-wasm": ">=0.10.0"
     "@neondatabase/serverless": ">=0.10.0"
-    "@op-engineering/op-sqlite": ">=2"
+    "@op-engineering/op-sqlite": ">=17"
     "@opentelemetry/api": ^1.4.1
     "@planetscale/database": ">=1.13"
     "@sinclair/typebox": ">=0.34.8"
     "@sqlitecloud/drivers": ">=1.0.653"
     "@tidbcloud/serverless": "*"
-    "@tursodatabase/database": ">=0.2.1"
-    "@tursodatabase/database-common": ">=0.2.1"
-    "@tursodatabase/database-wasm": ">=0.2.1"
+    "@tursodatabase/database": ">=0.7.1"
+    "@tursodatabase/database-common": ">=0.7.1"
+    "@tursodatabase/database-wasm": ">=0.7.1"
+    "@tursodatabase/serverless": ">=1.4.0"
+    "@tursodatabase/sync": ">=0.7.1"
     "@types/better-sqlite3": "*"
-    "@types/mssql": ^9.1.4
+    "@types/mssql": ">=9.1.11"
     "@types/pg": "*"
     "@types/sql.js": "*"
-    "@upstash/redis": ">=1.34.7"
     "@vercel/postgres": ">=0.8.0"
     "@xata.io/client": "*"
     arktype: ">=2.0.0"
     better-sqlite3: ">=9.3.0"
     bun-types: "*"
-    effect: ">=4.0.0-beta.58 || >=4.0.0"
+    effect: ">=4.0.0"
     expo-sqlite: ">=14.0.0"
-    mssql: ^11.0.1
+    mssql: ">=11.0.1"
     mysql2: ">=2"
     pg: ">=8"
     postgres: ">=3"
     sql.js: ">=1"
     sqlite3: ">=5"
-    typebox: ">=1.0.0"
+    typebox: ">=1.2.0"
     valibot: ">=1.0.0-beta.7"
     zod: ^3.25.0 || ^4.0.0
   peerDependenciesMeta:
     "@aws-sdk/client-rds-data":
       optional: true
+    "@aws/aurora-dsql-node-postgres-connector":
+      optional: true
+    "@aws/aurora-dsql-postgresjs-connector":
+      optional: true
     "@cloudflare/workers-types":
       optional: true
+    "@effect/sql-d1":
+      optional: true
+    "@effect/sql-libsql":
+      optional: true
+    "@effect/sql-mysql2":
+      optional: true
     "@effect/sql-pg":
+      optional: true
+    "@effect/sql-pglite":
+      optional: true
+    "@effect/sql-sqlite-bun":
+      optional: true
+    "@effect/sql-sqlite-do":
+      optional: true
+    "@effect/sql-sqlite-node":
+      optional: true
+    "@effect/sql-sqlite-wasm":
       optional: true
     "@electric-sql/pglite":
       optional: true
@@ -2971,6 +3002,10 @@ __metadata:
       optional: true
     "@tursodatabase/database-wasm":
       optional: true
+    "@tursodatabase/serverless":
+      optional: true
+    "@tursodatabase/sync":
+      optional: true
     "@types/better-sqlite3":
       optional: true
     "@types/mssql":
@@ -2978,8 +3013,6 @@ __metadata:
     "@types/pg":
       optional: true
     "@types/sql.js":
-      optional: true
-    "@upstash/redis":
       optional: true
     "@vercel/postgres":
       optional: true
@@ -3013,7 +3046,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/8f71d2493b5145213e176af5d52f82020af0f2b772d30bdc6d4f408f7ab64bb2eb4b7f0aa6603ebcda4bea7a5a8cf1907b46fcbca9ba69cf2ee91f0dd333adda
+  checksum: 10c0/52b9d983137cc543fd07966536d6afa0349bbbbaa12152c25577ddeda8d46da4d5e24e6bddc884bfc1d1755f8181611fd24ab4e9c3a89d86e87006034d5eadf8
   languageName: node
   linkType: hard
 
