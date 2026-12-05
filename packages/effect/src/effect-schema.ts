@@ -1,5 +1,5 @@
-import { Effect, Result, Schema } from 'effect'
-import type { SchemaAST, SchemaIssue } from 'effect'
+import { Effect, Result, Schema, SchemaIssue } from 'effect'
+import type { SchemaAST } from 'effect'
 import type { FieldPathSegment } from '@umpire/write'
 
 export type EffectParseOptions = SchemaAST.ParseOptions
@@ -69,7 +69,13 @@ function normalizeDecodeResult<A>(source: unknown): EffectDecodeResult<A> {
   }
 
   if (Result.isFailure(result)) {
-    return { _tag: 'Left', error: result.failure }
+    const failure = result.failure as Record<string, unknown>
+    // Mirror decodeEffectSchema: store the raw issue tree, not the SchemaError wrapper.
+    const error =
+      isRecord(failure) && failure._tag === 'SchemaError' && 'issue' in failure
+        ? failure.issue
+        : failure
+    return { _tag: 'Left', error }
   }
 
   throw new Error(
@@ -103,8 +109,8 @@ function formatV4Issue(
     return [result]
   }
 
-  if (issue._tag === 'Pointer') {
-    const pointerPath = Array.isArray(issue.path) ? issue.path : []
+  if (issue._tag === 'Pointer' || issue._tag === 'Encoding') {
+    const pointerPath = issue._tag === 'Pointer' && Array.isArray(issue.path) ? issue.path : []
     return formatV4Issue(issue.issue, [...path, ...pointerPath])
   }
 
@@ -116,12 +122,36 @@ function formatV4Issue(
     return formatV4Issue(issue.issue, path)
   }
 
+  if (issue._tag === 'SchemaError' && 'issue' in issue) {
+    return formatV4Issue(issue.issue, path)
+  }
+
   const result: NormalizedEffectError = {
     field: String(path[0] ?? ''),
-    message: stripPathSuffix(String(issue)),
+    message: stripPathSuffix(leafMessage(issue)),
   }
   if (path.length > 1) result.path = toFieldPath(path)
   return [result]
+}
+
+let leafFormatter: ((issue: SchemaIssue.Issue) => string) | undefined
+
+function leafMessage(issue: unknown): string {
+  if (isRecord(issue)) {
+    if (typeof issue.message === 'string') return issue.message
+    // Effect >= 4.0.0 stable leaves carry no message; render from the AST.
+    // Older betas expose messages directly, so the formatter is a fallback.
+    if (leafFormatter === undefined) {
+      leafFormatter = SchemaIssue.makeFormatterDefault()
+    }
+    try {
+      const formatted = leafFormatter(issue as unknown as SchemaIssue.Issue)
+      if (typeof formatted === 'string') return formatted
+    } catch {
+      // Fall through to String() below.
+    }
+  }
+  return String(issue)
 }
 
 function toFieldPath(path: ReadonlyArray<PropertyKey>): FieldPathSegment[] {
