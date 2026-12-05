@@ -1,6 +1,6 @@
 {
   "name": "@umpire/tanstack-store",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TanStack Store adapter for @umpire/core built on @umpire/store",
   "license": "MIT",
   "type": "module",
