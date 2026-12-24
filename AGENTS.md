@@ -6,7 +6,7 @@
 
 - Umpire is a declarative field-availability engine for object-shaped state with interdependent options. It is not limited to forms.
 - Root workspaces live in `packages/*`. `docs/` is a separate Astro/Starlight app and is not part of the root Yarn workspaces.
-- Published packages: `core`, `react`, `signals`, `store`, `zustand`, `redux`, `tanstack-store`, `pinia`, `vuex`, `zod`, `json`, `reads`, `write`, `drizzle`, `testing`, `devtools`.
+- Published packages: `core`, `dsl`, `async`, `react`, `solid`, `signals`, `store`, `zustand`, `redux`, `tanstack-store`, `tanstack-form`, `pinia`, `vuex`, `jsx`, `zod`, `effect`, `json`, `json-schema`, `reads`, `write`, `drizzle`, `testing`, `devtools`, `eslint-plugin`.
 
 ## Build And Test
 
@@ -79,7 +79,7 @@ Changesets workflow with `.changeset/config.json`:
 
 - ESM-only, `verbatimModuleSyntax`, `import type` and `export type`, and `.js` extensions in TypeScript import paths.
 - Keep `@umpire/core` free of runtime dependencies.
-- Package-level `AGENTS.md` files are intentionally short; keep them high-signal and keep their `.claude/rules/*` compatibility files pointing at the same content.
+- Package-level `AGENTS.md` files are intentionally short for repo contributors; consumer-facing agent guidance lives in [`umpire-tools/umpire-skills`](https://github.com/umpire-tools/umpire-skills).
 - Workflow details (commit conventions, changesets, single-package iteration) live in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Slop Scanner

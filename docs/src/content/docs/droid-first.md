@@ -1,117 +1,71 @@
 ---
 title: Droid-First Development
-description: Umpire ships instructions for AI assistants, not just documentation for humans.
+description: Umpire ships installable Agent Skills and llms.txt so AI coding assistants model rules cleanly from the start.
 ---
 
-Most libraries document their API for humans and hope for the best when an AI assistant writes the integration code. Umpire takes a different approach: every package ships a tiny agent-facing instruction file that teaches the correct integration patterns before a single line gets written.
+Most libraries document their API for humans and hope an AI assistant guesses the integration right. Umpire ships installable [Agent Skills](https://agentskills.io/) alongside the docs. Your coding assistant gets the mental model, `.umpire.json` spec, and runtime idioms before writing a line of code.
 
-We call this **droid-first** development. The docs are for you. The rules are for your copilot.
+The docs are for you. The skills are for your copilot.
 
-## Site-level context
+## Install the official skills
 
-Umpire also publishes an [`llms.txt`](/llms.txt) file for agents that enter through the docs site instead of an installed package. It follows the [`llms.txt` convention](https://llmstxt.org/): a short Markdown guide that points language models at the docs, API reference, examples, package adapters, and source files most likely to answer implementation questions.
+Install from [`umpire-tools/umpire-skills`](https://github.com/umpire-tools/umpire-skills) with the Skills CLI:
 
-`AGENTS.md` is still the instruction surface for package consumers and contributors. `llms.txt` serves a different job: it is the front door for agents browsing the public site, keeping the important links and Umpire-specific semantics close to the top of the context.
+```bash
+# Pick interactively across all Umpire skills
+npx skills add umpire-tools/umpire-skills
 
-## What ships with `yarn add`
+# Core spec, modeling patterns, and debugging (recommended for every Umpire repo)
+npx skills add umpire-tools/umpire-skills@umpire
 
-Each published `@umpire/*` package includes:
-
-- `AGENTS.md` as the canonical, cross-tool instruction file
-- `.claude/rules/umpire-*.md` as a Claude-oriented compatibility file generated from the same source
-
-That keeps the hints discoverable without making them long. The goal is "small and useful," not "more docs, but for robots."
-
-Here is the kind of guidance `@umpire/core` ships:
-
-```
-- Create an umpire with umpire({ fields, rules }).
-- Satisfaction is presence-based by default; use isEmpty
-  only when your domain needs a stricter empty check.
-- requires checks both value satisfaction and availability.
-- disables and oneOf check source values only, not
-  source availability.
-- Rules on the same target are ANDed; use anyOf(...)
-  for OR logic.
-- Use play(before, after) only for transition-time reset
-  suggestions, not on every render.
+# Add your language runtime skill
+npx skills add umpire-tools/umpire-skills@umpire-ts
+npx skills add umpire-tools/umpire-skills@umpire-go
+npx skills add umpire-tools/umpire-skills@umpire-rust
+npx skills add umpire-tools/umpire-skills@umpire-py
+npx skills add umpire-tools/umpire-skills@umpire-blood
 ```
 
-And `@umpire/react`:
+Pass `-g` to install globally, or copy any skill directory from `umpire-tools/umpire-skills/skills/` directly into `.agents/skills/` or `.claude/skills/`.
 
-```
-- Use useUmpire(ump, values, conditions?) to derive
-  availability inside React components.
-- check is derived each render; do not mirror it into
-  React state or recompute it in useEffect.
-- fouls are transition-time recommendations from the
-  previous snapshot; the hook tracks that internally.
-```
+## Available skills
 
-And `@umpire/solid`:
+| Skill | What it teaches |
+| --- | --- |
+| `umpire` | Core mental model, `requires` vs `required`, `fairWhen` (foul), modeling patterns, `.umpire.json` v1.2, Composition Profile v1, and `challenge()` / `scorecard()` debugging |
+| `umpire-ts` | `@umpire/core` and all TypeScript/JavaScript UI, store, validation, Drizzle, JSON, testing, and tooling adapters |
+| `umpire-go` | `umpire-go` (live runtime) and `umpire-go-gen` (ahead-of-time typed codegen and Composition Profiles) |
+| `umpire-rust` | `umpire-core` (`umpire` crate) live runtime evaluator and `serde_json::Map` conventions |
+| `umpire-py` | `umpire-py` dataclasses, `snake_case` rules, sync/async condition providers, and JSON loading |
+| `umpire-blood` | `umpire-blood` (live runtime) and `umpire-blood-gen` (typed Blood codegen and Composition Profiles) |
 
-```
-- Use useUmpire(ump, values, conditions?) inside Solid
-  components for local state.
-- Use fromSolidStore(ump, { values, set, conditions? }) when
-  the form lives in shared store or context state.
-- check() and fouls() are accessors; read them directly instead
-  of mirroring them into other state.
-```
+Pair the core `umpire` skill with your language skill. `umpire` owns the cross-language mental model and spec rules; the language skill covers SDK APIs and runtime caveats.
 
-No prompt engineering required. Agents that look for `AGENTS.md` get the canonical file. Claude-oriented tooling still finds the compatibility rule file in the installed package.
+## What the skills prevent
 
-## What this means in practice
+Without Umpire skills loaded, an AI assistant writing integration code commonly:
 
-Without droid-first rules, an AI assistant writing Umpire integration code will probably:
+1. Treats Umpire like a pass/fail validator instead of an availability engine whose output the host interprets (hide, disable, hard-fail, or warn-and-drop)
+2. Assumes `requires()` makes a field `required` for write checks instead of setting `required: true` on the `FieldDef`
+3. Invents new spec extensions when `conditions`, `fairWhen`, `contains`, or Composition Profile v1 already solve the case
+4. Mirrors `check()` into React `useState` / `useEffect`, calls `play()` on every render, or spreads a `@umpire/signals` proxy
 
-1. Wrap `check()` in a `useEffect` and sync it to state
-2. Call `play()` on every render instead of on transitions
-3. Store availability in a `useState` instead of deriving it
-4. Spread the reactive proxy and defeat fine-grained signal tracking
+## Site-level context (`llms.txt`)
 
-These are the exact mistakes that are easy to make and hard to debug. The package-level agent hints prevent all four without wasting a big chunk of the consumer's context window.
+Umpire also publishes [`/llms.txt`](/llms.txt) following the [`llms.txt` convention](https://llmstxt.org/). This short Markdown index points site-browsing agents at the skills repo, concepts, API reference, adapters, examples, and source repositories.
 
-## Package coverage
+## Why skills instead of bundled package rules
 
-| Package | Canonical file | Key guidance |
-| --- | --- | --- |
-| `@umpire/core` | `AGENTS.md` | Satisfaction semantics, `requires` vs `disables`, `check()` vs `play()` vs `challenge()` |
-| `@umpire/react` | `AGENTS.md` | `useUmpire()`, derived render-time availability, internal previous-snapshot tracking |
-| `@umpire/solid` | `AGENTS.md` | `useUmpire()`, `fromSolidStore()`, direct accessor reads, shared store integration |
-| `@umpire/signals` | `AGENTS.md` | `reactiveUmp()`, fine-grained reads, `effect()` requirement for fouls |
-| `@umpire/store` | `AGENTS.md` | Strict `fromStore()` contract, `select()` as the aggregation point |
-| `@umpire/zustand` | `AGENTS.md` | Native `fromStore()` fit, no manual previous-state bookkeeping |
-| `@umpire/redux` | `AGENTS.md` | `fromReduxStore()`, internal previous-state tracking |
-| `@umpire/pinia` | `AGENTS.md` | `fromPiniaStore()`, `$state` snapshotting before delegation |
-| `@umpire/tanstack-store` | `AGENTS.md` | `fromTanStackStore()`, previous `.state` snapshotting |
-| `@umpire/vuex` | `AGENTS.md` | `fromVuexStore()`, state snapshotting before delegation |
-| `@umpire/zod` | `AGENTS.md` | Active-schema composition and error filtering for enabled fields only |
-| `@umpire/json` | `AGENTS.md` | Portable rule round-tripping, named checks, `excluded` preservation |
-| `@umpire/reads` | `AGENTS.md` | Memoized reads, read-backed rule bridges, direct-dependency inspection |
-| `@umpire/testing` | `AGENTS.md` | Structural invariant probing with `monkeyTest()` |
-| `@umpire/devtools` | `AGENTS.md` | Dev-only panel mounting, registration, reads inspection |
+Earlier releases bundled `.claude/rules/` files inside each `@umpire/*` npm package alongside `AGENTS.md`. Coding agents rarely auto-discover rule files buried inside `node_modules/` or Go, Cargo, and Python caches. Cross-language `.umpire.json` modeling guidance also does not belong inside a single JS package.
+
+Dedicated installable skills live in one repository and load reliably across Claude Code, Codex, OpenCode, Cursor, and Gemini. Progressive disclosure (`SKILL.md` plus `references/`) keeps context tight. Each `@umpire/*` package still keeps a short `AGENTS.md` for repo contributors and fallback discovery.
 
 ## For contributors
 
-The repo's `AGENTS.md` is the canonical instruction source. `CLAUDE.md` and `.cursor/rules/umpire.md` should stay symlinked to it so Claude Code, Codex, and Cursor all receive identical guidance from a single file.
+In this repository, root `AGENTS.md` is the canonical contributor instruction file. `CLAUDE.md` and `.cursor/rules/umpire.md` stay symlinked to it:
 
-```
-AGENTS.md               ← canonical source
+```text
+AGENTS.md               ← canonical contributor source
 CLAUDE.md               → symlink to AGENTS.md
 .cursor/rules/umpire.md → symlink to AGENTS.md
 ```
-
-One source of truth. Three agents. No drift.
-
-## Why bother?
-
-AI assistants are going to write integration code against your library whether you guide them or not. The question is whether they'll write it correctly.
-
-Shipping a tiny `AGENTS.md` file per package is cheap. The payoff is that developers using Claude Code, Cursor, Codex, or anything else that respects `AGENTS.md` get correct patterns by default, without reading the docs first, without trial and error, and without burning context on a wall of prose.
-
-The docs are still here for the humans. But the droids get first-class support too.
-
----
-
-<small>This page was written by Claude. 😉</small>

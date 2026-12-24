@@ -9,99 +9,94 @@ Important notes:
 - Satisfaction is presence-based by default: only `null` and `undefined` are unsatisfied unless a field overrides `isEmpty`.
 - `requires()` controls `enabled`, not `required`. A field only generates a write issue when `enabled && required && !satisfied`. `required` in the availability map comes from the FieldDef, not from the `requires` rule.
 - `disables()` and `oneOf()` inspect source values, not source availability.
-- Multiple rules targeting the same field are ANDed; use `anyOf()` for OR behavior.
-- Disabled fields report `required: false`.
-- `play()` suggests resets only for fields that became disabled and still hold stale values.
-- Use "foul" for unavailable or invalid-in-context values. Avoid "unfair".
+- Multiple rules targeting the same field are ANDed; use `anyOf()` or `eitherOf()` for OR behavior.
+- Disabled fields report `required: false` and `fair: true`.
+- `play()` suggests resets only for fields that became disabled or foul and still hold stale values.
+- Use "foul" for inappropriate values (`fair: false`). Avoid "unfair".
 - `challenge()` and `scorecard()` are debugging surfaces, not app-state inputs.
+
+## Agent Skills
+
+Install the official skills from [`umpire-tools/umpire-skills`](https://github.com/umpire-tools/umpire-skills) so coding agents model Umpire rules cleanly across TypeScript, Go, Rust, Python, and Blood:
+
+- `npx skills add umpire-tools/umpire-skills@umpire` — Core mental model, `.umpire.json` v1.2 spec, modeling patterns, and JSON Schema Composition Profile v1.
+- `npx skills add umpire-tools/umpire-skills@umpire-ts` — `@umpire/core` and all TypeScript/JavaScript adapters and extensions.
+- Additional runtime skills: `umpire-go`, `umpire-rust`, `umpire-py`, `umpire-blood`.
 
 ## Docs
 
-- [Introduction](https://sdougbrown.github.io/umpire/): Project overview, live lineup demo, and first examples.
-- [Quick Start](https://sdougbrown.github.io/umpire/learn/): Rule-by-rule introduction with runnable examples for `requires()`, `enabledWhen()`, `fairWhen()`, `disables()`, `oneOf()`, `check()`, `anyOf()`, `eitherOf()`, and `play()`.
-- [Availability](https://sdougbrown.github.io/umpire/concepts/availability/): How Umpire decides which fields are in play.
-- [Satisfaction](https://sdougbrown.github.io/umpire/concepts/satisfaction/): Presence-based satisfaction and custom `isEmpty` behavior.
-- [Evaluation Order](https://sdougbrown.github.io/umpire/concepts/evaluation/): How rules compose and why rule order does not change results.
-- [Composing Validation](https://sdougbrown.github.io/umpire/concepts/validation/): How availability rules can consume validation checks.
-- [Selection](https://sdougbrown.github.io/umpire/concepts/selection/): Modeling mutually exclusive choices with Umpire.
+- [Introduction](https://umpire.tools/): Project overview, live lineup demo, and first examples.
+- [Quick Start](https://umpire.tools/learn/): Rule-by-rule introduction with runnable examples for `requires()`, `enabledWhen()`, `fairWhen()`, `disables()`, `oneOf()`, `check()`, `anyOf()`, `eitherOf()`, and `play()`.
+- [Availability](https://umpire.tools/concepts/availability/): How Umpire decides which fields are in play.
+- [Satisfaction](https://umpire.tools/concepts/satisfaction/): Presence-based satisfaction and custom `isEmpty` behavior.
+- [Evaluation Order](https://umpire.tools/concepts/evaluation/): How rules compose and why rule order does not change results.
+- [Composing Validation](https://umpire.tools/concepts/validation/): How availability rules can consume validation checks.
+- [Selection](https://umpire.tools/concepts/selection/): Modeling mutually exclusive choices with Umpire.
 
 ## API Reference
 
-- [`umpire()`](https://sdougbrown.github.io/umpire/api/umpire/): Creates an Umpire instance from fields and rules.
-- [`field<V>()`](https://sdougbrown.github.io/umpire/api/field/): Fluent field definition helper.
-- [Rules overview](https://sdougbrown.github.io/umpire/api/rules/): Rule model and rule composition overview.
-- [`requires()`](https://sdougbrown.github.io/umpire/api/rules/requires/): Require a dependency field to be satisfied and available.
-- [`enabledWhen()`](https://sdougbrown.github.io/umpire/api/rules/enabled-when/): Enable a field only when a predicate passes.
-- [`fairWhen()`](https://sdougbrown.github.io/umpire/api/rules/fair-when/): Mark an enabled field's current value foul when it no longer fits.
-- [`disables()`](https://sdougbrown.github.io/umpire/api/rules/disables/): Disable target fields when a source value is active.
-- [`oneOf()`](https://sdougbrown.github.io/umpire/api/rules/one-of/): Keep only one branch of fields active.
-- [`anyOf()`](https://sdougbrown.github.io/umpire/api/rules/any-of/): Compose OR behavior across rules that would otherwise be ANDed.
-- [`eitherOf()`](https://sdougbrown.github.io/umpire/api/rules/either-of/): Name OR branches that each contain one or more rules.
-- [`check()`](https://sdougbrown.github.io/umpire/api/check/): Build reusable validation predicates for availability rules.
-- [`play()`](https://sdougbrown.github.io/umpire/api/play/): Compare snapshots and recommend resets for stale values.
-- [`challenge()`](https://sdougbrown.github.io/umpire/api/challenge/): Explain why a field is available, disabled, required, satisfied, or foul.
-- [`scorecard()`](https://sdougbrown.github.io/umpire/api/scorecard/): Debug a full evaluation with traces, graph information, and transitions.
+- [`umpire()`](https://umpire.tools/api/umpire/): Creates an Umpire instance from fields and rules.
+- [`field<V>()`](https://umpire.tools/api/field/): Fluent field definition helper.
+- [Rules overview](https://umpire.tools/api/rules/): Rule model and rule composition overview.
+- [`requires()`](https://umpire.tools/api/rules/requires/): Require a dependency field to be satisfied and available.
+- [`enabledWhen()`](https://umpire.tools/api/rules/enabled-when/): Enable a field only when a predicate passes.
+- [`fairWhen()`](https://umpire.tools/api/rules/fair-when/): Mark an enabled field's current value foul when it no longer fits.
+- [`disables()`](https://umpire.tools/api/rules/disables/): Disable target fields when a source value is active.
+- [`oneOf()`](https://umpire.tools/api/rules/one-of/): Keep only one branch of fields active.
+- [`anyOf()`](https://umpire.tools/api/rules/any-of/): Compose OR behavior across rules that would otherwise be ANDed.
+- [`eitherOf()`](https://umpire.tools/api/rules/either-of/): Name OR branches that each contain one or more rules.
+- [`check()`](https://umpire.tools/api/check/): Build reusable validation predicates for availability rules.
+- [`play()`](https://umpire.tools/api/play/): Compare snapshots and recommend resets for stale values.
+- [`challenge()`](https://umpire.tools/api/challenge/): Explain why a field is available, disabled, required, satisfied, or foul.
+- [`scorecard()`](https://umpire.tools/api/scorecard/): Debug a full evaluation with traces, graph information, and transitions.
 
 ## Adapters and Extensions
 
-- [React adapter](https://sdougbrown.github.io/umpire/adapters/react/): `useUmpire()` hook for React.
-- [Solid adapter](https://sdougbrown.github.io/umpire/adapters/solid/): `useUmpire()` hook for Solid.
-- [Signals adapter](https://sdougbrown.github.io/umpire/adapters/signals/): Fine-grained reactive adapter built around `SignalProtocol`.
-- [Store adapter](https://sdougbrown.github.io/umpire/adapters/store/): Generic `getState()` plus `subscribe(next, prev)` adapter foundation.
-- [Zustand adapter](https://sdougbrown.github.io/umpire/adapters/zustand/): Zustand adapter built on the store contract.
-- [Redux adapter](https://sdougbrown.github.io/umpire/adapters/redux/): Redux and Redux Toolkit integration.
-- [TanStack Store adapter](https://sdougbrown.github.io/umpire/adapters/tanstack-store/): TanStack Store integration.
-- [Pinia adapter](https://sdougbrown.github.io/umpire/adapters/pinia/): Pinia integration.
-- [Vuex adapter](https://sdougbrown.github.io/umpire/adapters/vuex/): Vuex 4 integration.
-- [Validation adapters](https://sdougbrown.github.io/umpire/adapters/validation/): Availability-aware validation integration.
-- [Zod adapter](https://sdougbrown.github.io/umpire/adapters/validation/zod/): Availability-aware Zod schemas.
-- [Drizzle adapter](https://sdougbrown.github.io/umpire/adapters/database/drizzle/): Drizzle table hydration for Umpire fields and write-policy checks.
-- [JSON helpers](https://sdougbrown.github.io/umpire/extensions/json/): JSON builders and checks for rule configuration.
-- [Reads](https://sdougbrown.github.io/umpire/extensions/reads/): Derived read tables and read-backed rule bridges.
-- [Testing](https://sdougbrown.github.io/umpire/extensions/testing/): Invariant probes for rule configurations.
-- [DevTools](https://sdougbrown.github.io/umpire/extensions/devtools/): In-app inspector for scorecards, traces, fouls, and graph views.
-- [DSL](https://sdougbrown.github.io/umpire/extensions/dsl/): Expression DSL for declarative rule predicates.
+- [React adapter](https://umpire.tools/adapters/react/): `useUmpire()` hook for React.
+- [Solid adapter](https://umpire.tools/adapters/solid/): `useUmpire()` hook for Solid.
+- [Signals adapter](https://umpire.tools/adapters/signals/): Fine-grained reactive adapter built around `SignalProtocol`.
+- [Store adapter](https://umpire.tools/adapters/store/): Generic `getState()` plus `subscribe(next, prev)` adapter foundation.
+- [Zustand adapter](https://umpire.tools/adapters/zustand/): Zustand adapter built on the store contract.
+- [Redux adapter](https://umpire.tools/adapters/redux/): Redux and Redux Toolkit integration.
+- [TanStack Store adapter](https://umpire.tools/adapters/tanstack-store/): TanStack Store integration.
+- [TanStack Form adapter](https://umpire.tools/adapters/tanstack-form/): TanStack Form integration for React, Solid, Vue, and core.
+- [Pinia adapter](https://umpire.tools/adapters/pinia/): Pinia integration.
+- [Vuex adapter](https://umpire.tools/adapters/vuex/): Vuex 4 integration.
+- [Validation adapters](https://umpire.tools/adapters/validation/): Availability-aware validation integration.
+- [Zod adapter](https://umpire.tools/adapters/validation/zod/): Availability-aware Zod schemas.
+- [Effect adapter](https://umpire.tools/adapters/validation/effect/): Availability-aware Effect schemas and `SubscriptionRef` store bridge.
+- [Drizzle adapter](https://umpire.tools/adapters/database/drizzle/): Drizzle table hydration for Umpire fields and write-policy checks.
+- [Async extension](https://umpire.tools/extensions/async/): Async rules and validators with built-in cancellation.
+- [DSL](https://umpire.tools/extensions/dsl/): Expression DSL for declarative rule predicates.
+- [JSX extension](https://umpire.tools/extensions/jsx/): JSX pragma syntax for declaring fields and rules.
+- [JSON helpers](https://umpire.tools/extensions/json/): JSON builders and checks for portable rule configuration.
+- [JSON Schema profile](https://umpire.tools/extensions/json-schema/): Composition profile combining JSON Schema 2020-12 structural validation with Umpire availability.
+- [Reads](https://umpire.tools/extensions/reads/): Derived read tables and read-backed rule bridges.
+- [Write](https://umpire.tools/extensions/write/): Write-policy checks layered on Umpire availability.
+- [Testing](https://umpire.tools/extensions/testing/): Invariant probes and assertion helpers for rule configurations.
+- [DevTools](https://umpire.tools/extensions/devtools/): In-app inspector for scorecards, traces, fouls, and graph views.
+- [ESLint Plugin](https://umpire.tools/extensions/eslint-plugin/): Static checks for Umpire rule configurations.
 
 ## Examples
 
-- [Minesweeper](https://sdougbrown.github.io/umpire/examples/minesweeper/): Non-form example modeling board cells as fields.
-- [PC Builder](https://sdougbrown.github.io/umpire/examples/pc-builder/): Compatibility rules for interdependent hardware selections.
-- [Calendar Recurrence](https://sdougbrown.github.io/umpire/examples/calendar/): Scheduling options with mutually exclusive recurrence modes.
-- [Freight Quote](https://sdougbrown.github.io/umpire/examples/freight-quote/): Pricing calculator with conditional fields.
-- [Login + Captcha](https://sdougbrown.github.io/umpire/examples/captcha/): Security flow with challenge-dependent availability.
-- [Signup Form + Zod](https://sdougbrown.github.io/umpire/examples/signup/): Availability-aware validation with Zod.
-- [Config-Driven UI](https://sdougbrown.github.io/umpire/examples/config-driven-ui/): Dynamic UI generated from configuration and rules.
+- [Minesweeper](https://umpire.tools/examples/minesweeper/): Non-form example modeling board cells as fields.
+- [PC Builder](https://umpire.tools/examples/pc-builder/): Compatibility rules for interdependent hardware selections.
+- [Calendar Recurrence](https://umpire.tools/examples/calendar/): Scheduling options with mutually exclusive recurrence modes.
+- [Freight Quote](https://umpire.tools/examples/freight-quote/): Pricing calculator with conditional fields.
+- [Login + Captcha](https://umpire.tools/examples/captcha/): Security flow with challenge-dependent availability.
+- [Signup Form + Zod](https://umpire.tools/examples/signup/): Availability-aware validation with Zod.
+- [Config-Driven UI](https://umpire.tools/examples/config-driven-ui/): Dynamic UI generated from configuration and rules.
 
 ## Source
 
-- [Repository](https://github.com/sdougbrown/umpire): Monorepo for all packages and the docs app.
-- [Root README](https://github.com/sdougbrown/umpire/blob/main/README.md): Package list, installation, quick example, and project status.
-- [`@umpire/core` exports](https://github.com/sdougbrown/umpire/blob/main/packages/core/src/index.ts): Public core API surface.
-- [`@umpire/core` package guide](https://github.com/sdougbrown/umpire/blob/main/packages/core/README.md): Core package examples and notes.
-- [Agent instructions](https://github.com/sdougbrown/umpire/blob/main/AGENTS.md): How to work with this codebase as a coding agent.
-- [`@umpire/core` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/core/AGENTS.md)
-- [`@umpire/write` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/write/AGENTS.md)
-- [`@umpire/drizzle` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/drizzle/AGENTS.md)
-- [`@umpire/zod` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/zod/AGENTS.md)
-- [`@umpire/effect` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/effect/AGENTS.md)
-- [`@umpire/react` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/react/AGENTS.md)
-- [`@umpire/solid` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/solid/AGENTS.md)
-- [`@umpire/signals` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/signals/AGENTS.md)
-- [`@umpire/store` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/store/AGENTS.md)
-- [`@umpire/zustand` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/zustand/AGENTS.md)
-- [`@umpire/redux` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/redux/AGENTS.md)
-- [`@umpire/tanstack-store` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/tanstack-store/AGENTS.md)
-- [`@umpire/pinia` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/pinia/AGENTS.md)
-- [`@umpire/vuex` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/vuex/AGENTS.md)
-- [`@umpire/reads` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/reads/AGENTS.md)
-- [`@umpire/json` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/json/AGENTS.md)
-- [`@umpire/testing` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/testing/AGENTS.md)
-- [`@umpire/devtools` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/devtools/AGENTS.md)
-- [`@umpire/dsl` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/dsl/AGENTS.md)
-- [`eslint-plugin-umpire` agent instructions](https://github.com/sdougbrown/umpire/blob/main/packages/eslint-plugin/AGENTS.md)
+- [Repository](https://github.com/umpire-tools/umpire): Monorepo for all TypeScript packages and the docs app.
+- [Umpire Spec](https://github.com/umpire-tools/umpire-spec): Canonical `.umpire.json` schema, JSON Schema Composition Profile v1, and conformance fixtures.
+- [Umpire Skills](https://github.com/umpire-tools/umpire-skills): Installable agent skills for Umpire across languages.
+- [Root README](https://github.com/umpire-tools/umpire/blob/main/README.md): Package list, installation, quick example, and project status.
+- [`@umpire/core` exports](https://github.com/umpire-tools/umpire/blob/main/packages/core/src/index.ts): Public core API surface.
+- [`@umpire/core` package guide](https://github.com/umpire-tools/umpire/blob/main/packages/core/README.md): Core package examples and notes.
+- [Agent instructions](https://github.com/umpire-tools/umpire/blob/main/AGENTS.md): How to work with this codebase as a coding agent.
 
 ## Optional
 
-- [Droid-First Development](https://sdougbrown.github.io/umpire/droid-first/): How Umpire documents itself for agent-assisted development.
-- [ESLint Plugin](https://sdougbrown.github.io/umpire/extensions/eslint-plugin/): Static checks for Umpire rule configurations.
-- [Write](https://sdougbrown.github.io/umpire/extensions/write/): Write-policy checks layered on Umpire availability.
+- [Droid-First Development](https://umpire.tools/droid-first/): Installing Umpire's Agent Skills and using `llms.txt`.

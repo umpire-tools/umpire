@@ -36,6 +36,7 @@ For a larger example with conditions, plan-gated fields, and `play()` transition
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | [`@umpire/core`](./packages/core/README.md)                     | Pure logic engine with zero runtime dependencies                              |
 | [`@umpire/dsl`](./packages/dsl/README.md)                       | Pure expression DSL (`expr.*`, `compileExpr`, `getExprFieldRefs`)             |
+| [`@umpire/async`](./packages/async/README.md)                   | Async rules and validators with built-in cancellation                         |
 | [`@umpire/react`](./packages/react/README.md)                   | `useUmpire()` hook for React                                                  |
 | [`@umpire/solid`](./packages/solid/README.md)                   | `useUmpire()` hook for Solid                                                  |
 | [`@umpire/signals`](./packages/signals/README.md)               | Signal adapter via `SignalProtocol` (Jotai, Preact, Alien Signals, TC39)      |
@@ -43,15 +44,20 @@ For a larger example with conditions, plan-gated fields, and `play()` transition
 | [`@umpire/zustand`](./packages/zustand/README.md)               | Zustand adapter (satisfies the store contract natively)                       |
 | [`@umpire/redux`](./packages/redux/README.md)                   | Redux / Redux Toolkit adapter                                                 |
 | [`@umpire/tanstack-store`](./packages/tanstack-store/README.md) | TanStack Store adapter                                                        |
+| [`@umpire/tanstack-form`](./packages/tanstack-form/README.md)   | TanStack Form adapter (React, Solid, Vue, renderer-neutral core)              |
 | [`@umpire/pinia`](./packages/pinia/README.md)                   | Pinia adapter                                                                 |
 | [`@umpire/vuex`](./packages/vuex/README.md)                     | Vuex 4 adapter                                                                |
+| [`@umpire/jsx`](./packages/jsx/README.md)                       | JSX pragma syntax for declaring fields and rules                              |
 | [`@umpire/zod`](./packages/zod/README.md)                       | Availability-aware Zod schemas — disabled fields produce no errors            |
+| [`@umpire/effect`](./packages/effect/README.md)                 | Availability-aware Effect schemas and `SubscriptionRef` store bridge          |
+| [`@umpire/json`](./packages/json/README.md)                     | Portable `.umpire.json` serialization, validation, and hydration              |
+| [`@umpire/json-schema`](./packages/json-schema/README.md)       | JSON Schema composition profile — independent structural + availability       |
 | [`@umpire/reads`](./packages/reads/README.md)                   | Derived read tables and read-backed rule bridges                              |
 | [`@umpire/write`](./packages/write/README.md)                   | Create/patch write-policy checks against Umpire availability                  |
 | [`@umpire/drizzle`](./packages/drizzle/README.md)               | Drizzle table hydration for Umpire fields plus write-policy re-exports        |
-| [`@umpire/testing`](./packages/testing/README.md)               | Invariant probes for rule configurations                                      |
+| [`@umpire/testing`](./packages/testing/README.md)               | Invariant probes and assertion helpers for rule configurations                |
 | [`@umpire/devtools`](./packages/devtools/README.md)             | In-app inspector panel — scorecard, traces, foul log, graph view              |
-| [`@umpire/json-schema`](./packages/json-schema/README.md)       | JSON Schema composition profile — independent structural + availability       |
+| [`@umpire/eslint-plugin`](./packages/eslint-plugin/README.md)   | Static lint checks for Umpire rule configurations                             |
 
 ## Why Umpire?
 
@@ -83,9 +89,16 @@ Local repo work expects:
 
 Full docs, concepts, and examples live at https://umpire.tools/
 
-## Droid-Friendly
+## Agent Skills
 
-Each published package ships a tight `AGENTS.md` file for cross-agent discoverability, with `.claude/rules/*` included as a Claude-specific compatibility surface. In this repo, `AGENTS.md` is canonical and `CLAUDE.md` plus `.cursor/rules/` are compatibility symlinks.
+Install the official Umpire [Agent Skills](https://github.com/umpire-tools/umpire-skills) so coding assistants understand Umpire's rule model, `.umpire.json` spec, and TypeScript adapter idioms:
+
+```bash
+npx skills add umpire-tools/umpire-skills@umpire
+npx skills add umpire-tools/umpire-skills@umpire-ts
+```
+
+Skills for Go, Rust, Python, and Blood live in the same repository. In this repo, `AGENTS.md` is canonical for contributors, with `CLAUDE.md` and `.cursor/rules/` symlinked to it.
 
 ## Status
 
