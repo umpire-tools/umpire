@@ -57,7 +57,7 @@ For a larger example with conditions, plan-gated fields, and `play()` transition
 | [`@umpire/drizzle`](./packages/drizzle/README.md)               | Drizzle table hydration for Umpire fields plus write-policy re-exports        |
 | [`@umpire/testing`](./packages/testing/README.md)               | Invariant probes and assertion helpers for rule configurations                |
 | [`@umpire/devtools`](./packages/devtools/README.md)             | In-app inspector panel — scorecard, traces, foul log, graph view              |
-| [`eslint-plugin-umpire`](./packages/eslint-plugin/README.md)    | Static lint checks for Umpire rule configurations                             |
+| [`@umpire/eslint-plugin`](./packages/eslint-plugin/README.md)   | Static lint checks for Umpire rule configurations                             |
 
 ## Why Umpire?
 
