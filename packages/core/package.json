@@ -31,16 +31,13 @@
     "bench:memory": "yarn build && BENCH_ISOLATED_MEMORY=1 bun ./scripts/benchmark.mjs",
     "bench:leak": "yarn build && BENCH_LEAK=1 bun ./scripts/benchmark.mjs",
     "bench:profile": "yarn build && MIMALLOC_SHOW_STATS=1 BENCH_HEAP_SNAPSHOT=1 bun --heap-prof-md --heap-prof-dir ./benchmark-profiles ./scripts/benchmark.mjs",
-    "prepack": "node ../../scripts/materialize-agent-compat.mjs prepack",
-    "postpack": "node ../../scripts/materialize-agent-compat.mjs postpack",
     "test": "bun test",
     "test:mutation": "stryker run",
     "typecheck": "tsc -p tsconfig.typecheck.json"
   },
   "files": [
     "dist",
-    "AGENTS.md",
-    ".claude"
+    "AGENTS.md"
   ],
   "repository": {
     "type": "git",

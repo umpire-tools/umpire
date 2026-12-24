@@ -22,16 +22,13 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsdown",
-    "prepack": "node ../../scripts/materialize-agent-compat.mjs prepack",
-    "postpack": "node ../../scripts/materialize-agent-compat.mjs postpack",
     "test": "bun test",
     "test:smoke": "yarn build && BUN_DISABLE_WORKSPACE_MOCKS='true' bun test ./smoke/build.ts",
     "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist",
-    "AGENTS.md",
-    ".claude"
+    "AGENTS.md"
   ],
   "dependencies": {
     "@umpire/core": "workspace:^",

@@ -12,15 +12,12 @@
   },
   "scripts": {
     "build": "tsc",
-    "prepack": "node ../../scripts/materialize-agent-compat.mjs prepack",
-    "postpack": "node ../../scripts/materialize-agent-compat.mjs postpack",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist",
-    "AGENTS.md",
-    ".claude"
+    "AGENTS.md"
   ],
   "peerDependencies": {
     "eslint": ">=9.0.0"
